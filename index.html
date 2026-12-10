@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christy Joby — Data Science & ML Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-hover: #182032;
+      --border: #232d42;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    a:hover {
+      color: #7dd3fc;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      border-color: #7dd3fc;
+      color: #0b0f19;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.35rem;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Education Card */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .edu-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .edu-meta {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .edu-degree {
+      color: var(--text-primary);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-coursework {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .edu-coursework strong {
+      color: var(--text-primary);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.95rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-top h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .repo-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      white-space: nowrap;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .tech-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .project-points {
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    .project-points li {
+      margin-bottom: 0.6rem;
+    }
+
+    .project-points li:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-metric {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Coursework Box */
+    .coursework-card {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.65rem;
+    }
+
+    .coursework-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .coursework-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 3rem 0 2.5rem;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">CHRISTY <span>JOBY</span></a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Summary -->
+    <section class="hero" id="about">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Seeking Data Science, ML &amp; Data Analyst Internships
+      </div>
+      <h1>Christy Joby</h1>
+      <div class="subtitle">B.Tech Computer Science Student &bull; Python, Data Analytics &amp; Machine Learning</div>
+      <p>
+        Second-year Computer Science student with an 8.8 CGPA focused on Python, data analytics, and machine learning. Experienced in data cleaning, exploratory analysis, anomaly detection, audio feature extraction, and model evaluation through hands-on projects.
+      </p>
+      <div class="contact-bar">
+        <a href="mailto:christyjobycj@gmail.com" class="btn btn-primary">christyjobycj@gmail.com</a>
+        <a href="tel:+917901500947" class="btn">+91-7901500947</a>
+        <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="btn">GitHub (Chrone-Legacy)</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="edu-card">
+        <div class="edu-header">
+          <h3>Vellore Institute of Technology &ndash; AP</h3>
+          <div class="edu-meta">
+            <span class="badge">CGPA: 8.8 / 10</span>
+            <span class="badge">Expected 2028</span>
+          </div>
+        </div>
+        <div class="edu-degree">B.Tech in Computer Science and Engineering (Core)</div>
+        <div class="edu-coursework">
+          <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Machine Learning, Data Analytics, Probability &amp; Statistics, Linear Algebra, Discrete Mathematics
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Languages</h3>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">C</span>
+            <span class="tag">R</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Data &amp; ML</h3>
+          <div class="tag-list">
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">librosa</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Seaborn</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Methods</h3>
+          <div class="tag-list">
+            <span class="tag">Data Cleaning &amp; Parsing</span>
+            <span class="tag">EDA</span>
+            <span class="tag">Anomaly Detection</span>
+            <span class="tag">Classification</span>
+            <span class="tag">Audio Feature Extraction</span>
+            <span class="tag">Model Evaluation</span>
+            <span class="tag">Cross-Validation</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Tools</h3>
+          <div class="tag-list">
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">Jupyter Notebook</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">RStudio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3>Alzheimer&rsquo;s Disease Detection</h3>
+              <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">scikit-learn</span>
+              <span class="tech-pill">librosa</span>
+            </div>
+            <ul class="project-points">
+              <li>Built an ML pipeline to classify Alzheimer&rsquo;s vs. healthy speakers from <span class="highlight-metric">108 recordings</span> in the ADReSS speech dataset, extracting <span class="highlight-metric">59 audio features</span> including MFCCs, chroma, spectral, energy, and tempo features.</li>
+              <li>Compared 6 models using a stratified 80/20 split and feature scaling; Random Forest achieved <span class="highlight-metric">72.7% test accuracy</span> and <span class="highlight-metric">82% recall</span>, while a soft-voting ensemble achieved the highest <span class="highlight-metric">ROC-AUC of 0.81</span>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3>SpendDNA &ndash; UPI Transaction Analytics Engine</h3>
+              <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Pandas</span>
+              <span class="tech-pill">NumPy</span>
+            </div>
+            <ul class="project-points">
+              <li>Built a data-cleaning pipeline for raw bank/UPI statements, standardizing 4 mixed date formats and 3 currency formats and mapping messy descriptions to <span class="highlight-metric">~35 vendors</span> across <span class="highlight-metric">12 spending categories</span>.</li>
+              <li>Implemented z-score anomaly detection (<span class="highlight-metric">|z| &gt; 2</span>) by category and rule-based spender archetypes; generated a Spotify Wrapped-style spending report and identified e-commerce as <span class="highlight-metric">36% of spending</span> in a 6-month test dataset.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3>Bangalore Tech Salary Decoder</h3>
+              <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Pandas</span>
+              <span class="tech-pill">NumPy</span>
+            </div>
+            <ul class="project-points">
+              <li>Cleaned and standardized <span class="highlight-metric">1,000 salary records</span> in a 2-hour industry sprint, parsing mixed CTC formats such as &ldquo;15,50,000&rdquo; and &ldquo;15.5 LPA&rdquo; and mapping fragmented role titles to canonical labels.</li>
+              <li>Used Role &times; Company Type &times; Experience cohorts to compare peer medians and flag underpaid employees, with observed gaps of up to <span class="highlight-metric">5.2 LPA</span>; found a <span class="highlight-metric">26.4 LPA median</span> for unicorn backend engineers in the analyzed dataset.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3>GroupDNA &ndash; WhatsApp Chat Analyzer</h3>
+              <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">NumPy</span>
+              <span class="tech-pill">datetime</span>
+            </div>
+            <ul class="project-points">
+              <li>Built a chat analytics engine from scratch without Pandas or regex, parsing multi-line WhatsApp exports while filtering system notifications.</li>
+              <li>Computed per-user reply speeds and longest inactive streaks using datetime deltas, generated a <span class="highlight-metric">24-hour activity heatmap</span> with NumPy, and assigned rule-based chat archetypes from message bursts, capitalization, and keywords.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="coursework-card">
+        <h3>Coursework Projects</h3>
+        <p>Student record systems in Java and C; linked-list, stack, and queue implementations from scratch; and R-based data cleaning and visualization.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Christy Joby &bull; Built for Data Science &amp; ML Portfolio</p>
+  </footer>
+
+</body>
+</html>
